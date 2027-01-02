@@ -1,1 +1,379 @@
-JSON
+{
+  "n_pages": 30000,
+  "n_clients": 32,
+  "base_rate": 0.542,
+  "review_capacity": 50,
+  "label_counts": {
+    "down": 16262,
+    "stable": 5962,
+    "up": 4388,
+    "new": 2236,
+    "flat": 1152
+  },
+  "client_rate_min": 0.0,
+  "client_rate_max": 0.94,
+  "client_rows_top3_share": 0.433,
+  "content_type_counts": {
+    "keyword article": 27207,
+    "feedly article": 2096,
+    "comparison article": 697
+  },
+  "features": [
+    "search_volume",
+    "competition",
+    "cpc",
+    "word_count",
+    "char_count",
+    "impressions_90d",
+    "clicks_90d",
+    "pageviews_90d",
+    "sessions_90d",
+    "users_90d",
+    "engaged_sessions_90d",
+    "ai_sessions_90d",
+    "scroll_events_90d",
+    "days_with_impressions",
+    "days_with_sessions",
+    "content_age_days",
+    "days_since_last_update",
+    "ctr",
+    "avg_position",
+    "engagement_rate",
+    "scroll_rate",
+    "ai_traffic_pct",
+    "content_type",
+    "main_intent",
+    "competition_level"
+  ],
+  "excluded": [
+    "content_id",
+    "client_id",
+    "trend_direction",
+    "trend_pct",
+    "impressions_last_30d",
+    "clicks_last_30d",
+    "sessions_last_30d",
+    "impressions_prev_30d",
+    "clicks_prev_30d",
+    "sessions_prev_30d"
+  ],
+  "label_rebuild_agreement": 1.0,
+  "windows_inside_90d_share": 1.0,
+  "fold_rows": [
+    7008,
+    5731,
+    5753,
+    5755,
+    5753
+  ],
+  "leak_check": {
+    "honest_auc": 0.686,
+    "with_label_derived_auc": 1.0,
+    "without_overlap_columns_auc": 0.584,
+    "n_overlap_columns": 15
+  },
+  "signals": {
+    "stale_pooled": {
+      "fresh_share": 0.512,
+      "fresh_n": 20655,
+      "stale_share": 0.608,
+      "stale_n": 9345
+    },
+    "stale_within_client": {
+      "n_clients": 13,
+      "mean_gap": 0.028,
+      "stale_higher": 9
+    },
+    "ctr_prev30": [
+      {
+        "bucket": "under 0.1%",
+        "share_declining": 0.69,
+        "n": 6404
+      },
+      {
+        "bucket": "0.1-0.5%",
+        "share_declining": 0.591,
+        "n": 6393
+      },
+      {
+        "bucket": "0.5-1%",
+        "share_declining": 0.483,
+        "n": 1785
+      },
+      {
+        "bucket": "1%+",
+        "share_declining": 0.479,
+        "n": 630
+      }
+    ]
+  },
+  "results": [
+    {
+      "system": "Week-4 rule (baseline)",
+      "p@10": 0.8,
+      "p@20": 0.7,
+      "p@50": 0.78,
+      "p@100": 0.77,
+      "p@200": 0.705,
+      "auc": 0.594,
+      "fold_mean_p50": 0.696,
+      "fold_worst_p50": 0.48
+    },
+    {
+      "system": "Logistic regression",
+      "p@10": 0.8,
+      "p@20": 0.8,
+      "p@50": 0.84,
+      "p@100": 0.89,
+      "p@200": 0.87,
+      "auc": 0.686,
+      "fold_mean_p50": 0.804,
+      "fold_worst_p50": 0.62
+    },
+    {
+      "system": "Decision tree (depth 3)",
+      "p@10": 0.5,
+      "p@20": 0.6,
+      "p@50": 0.6,
+      "p@100": 0.57,
+      "p@200": 0.6,
+      "auc": 0.649,
+      "fold_mean_p50": 0.62,
+      "fold_worst_p50": 0.5
+    },
+    {
+      "system": "Random forest",
+      "p@10": 0.3,
+      "p@20": 0.4,
+      "p@50": 0.6,
+      "p@100": 0.65,
+      "p@200": 0.7,
+      "auc": 0.685,
+      "fold_mean_p50": 0.764,
+      "fold_worst_p50": 0.58
+    },
+    {
+      "system": "Gradient boosting",
+      "p@10": 0.7,
+      "p@20": 0.8,
+      "p@50": 0.86,
+      "p@100": 0.81,
+      "p@200": 0.815,
+      "auc": 0.695,
+      "fold_mean_p50": 0.788,
+      "fold_worst_p50": 0.7
+    },
+    {
+      "system": "Random picking",
+      "p@10": 0.542,
+      "p@20": 0.542,
+      "p@50": 0.542,
+      "p@100": 0.542,
+      "p@200": 0.542,
+      "auc": 0.5,
+      "fold_mean_p50": 0.542,
+      "fold_worst_p50": null
+    }
+  ],
+  "curve": {
+    "k": [
+      10,
+      20,
+      30,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300,
+      500
+    ],
+    "model": [
+      0.8,
+      0.8,
+      0.867,
+      0.84,
+      0.867,
+      0.89,
+      0.9,
+      0.87,
+      0.86,
+      0.826
+    ],
+    "rule": [
+      0.8,
+      0.7,
+      0.767,
+      0.78,
+      0.773,
+      0.77,
+      0.72,
+      0.705,
+      0.72,
+      0.712
+    ]
+  },
+  "split_gap": [
+    {
+      "model": "Logistic regression",
+      "auc_random": 0.725,
+      "auc_grouped": 0.686,
+      "p50_random": 0.94,
+      "p50_grouped": 0.84
+    },
+    {
+      "model": "Random forest",
+      "auc_random": 0.772,
+      "auc_grouped": 0.685,
+      "p50_random": 1.0,
+      "p50_grouped": 0.6
+    },
+    {
+      "model": "Gradient boosting",
+      "auc_random": 0.782,
+      "auc_grouped": 0.695,
+      "p50_random": 0.96,
+      "p50_grouped": 0.86
+    }
+  ],
+  "bootstrap": {
+    "auc_median": 0.089,
+    "auc_lo": 0.066,
+    "auc_hi": 0.119,
+    "p50_median": 0.1,
+    "p50_lo": 0.0,
+    "p50_hi": 0.34,
+    "p50_share_ahead": 0.92
+  },
+  "importance_top": [
+    {
+      "feature": "impressions_90d",
+      "auc_drop": 0.104
+    },
+    {
+      "feature": "clicks_90d",
+      "auc_drop": 0.057
+    },
+    {
+      "feature": "avg_position",
+      "auc_drop": 0.039
+    },
+    {
+      "feature": "users_90d",
+      "auc_drop": 0.034
+    },
+    {
+      "feature": "pageviews_90d",
+      "auc_drop": 0.034
+    },
+    {
+      "feature": "sessions_90d",
+      "auc_drop": 0.034
+    }
+  ],
+  "auc_by_type": {
+    "comparison article": {
+      "n": 697,
+      "auc": 0.557
+    },
+    "feedly article": {
+      "n": 2096,
+      "auc": 0.818
+    },
+    "keyword article": {
+      "n": 27207,
+      "auc": 0.671
+    }
+  },
+  "top50_misses": {
+    "declining": 42,
+    "not_declining": 8,
+    "page_one_among_misses": 7,
+    "clients_in_top50": 7,
+    "largest_client_share": 0.32
+  },
+  "limits": {
+    "data_has_no_date_column": true,
+    "single_snapshot": true,
+    "n_clients": 32
+  },
+  "queue": {
+    "size": 200,
+    "precision": 0.87,
+    "declining_found": 174,
+    "declining_total": 16262,
+    "recall": 0.0107,
+    "clients": 15,
+    "top2_clients_slots": 134,
+    "capped15_clients": 19,
+    "capped15_precision": 0.77,
+    "actions": [
+      {
+        "action": "confirm_before_acting_page_one",
+        "pages": 6,
+        "share_declining": 1.0
+      },
+      {
+        "action": "monitor",
+        "pages": 8,
+        "share_declining": 0.875
+      },
+      {
+        "action": "refresh_content_review",
+        "pages": 116,
+        "share_declining": 0.871
+      },
+      {
+        "action": "review_title_and_snippet",
+        "pages": 70,
+        "share_declining": 0.857
+      }
+    ],
+    "bands": [
+      {
+        "confidence": "high",
+        "pages": 1443,
+        "share_declining": 0.796
+      },
+      {
+        "confidence": "medium",
+        "pages": 7530,
+        "share_declining": 0.696
+      },
+      {
+        "confidence": "low",
+        "pages": 21027,
+        "share_declining": 0.469
+      }
+    ],
+    "expected_hits_per_week": {
+      "model": 42,
+      "rule": 39,
+      "random": 27
+    },
+    "per_client": {
+      "n_clients": 22,
+      "beat_base": 20,
+      "mean_lift": 0.21
+    },
+    "under_1000_impressions": 29,
+    "page_one_pages": 135
+  },
+  "alarms": {
+    "base_rate_range": [
+      0.442,
+      0.642
+    ],
+    "precision_at_50_below": 0.7,
+    "median_impressions_change_over": 0.5,
+    "median_impressions_90d": 731.0,
+    "share_position_missing": 0.04
+  },
+  "env": {
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "seed": 42
+  }
+}
