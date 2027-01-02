@@ -31,7 +31,7 @@ A score from previous-30-day data only: 200+ impressions, CTR under 0.5%, stale 
 
 ## 4. Model / analysis
 
-- **Method:** ranking. Four classifiers (logistic regression, depth-3 tree, random forest, gradient boosting), library defaults, no tuning; predicted probability used as the ranking score.
+- **Method:** ranking. Four classifiers (logistic regression, depth-3 tree, random forest, gradient boosting), library defaults, no tuning (the forest and boosting averaged over seeds [0, 1, 2]); predicted probability used as the ranking score.
 - **Target / proxy:** a page is "declining" when its impressions in the last 30 days are below 80% of the previous 30.
 - **Features (25):** `search_volume`, `competition`, `cpc`, `word_count`, `char_count`, `impressions_90d`, `clicks_90d`, `pageviews_90d`, `sessions_90d`, `users_90d`, `engaged_sessions_90d`, `ai_sessions_90d`, `scroll_events_90d`, `days_with_impressions`, `days_with_sessions`, `content_age_days`, `days_since_last_update`, `ctr`, `avg_position`, `engagement_rate`, `scroll_rate`, `ai_traffic_pct`, `content_type`, `main_intent`, `competition_level`.
 - **Left out on purpose:** `content_id`, `client_id`, `trend_direction`, `trend_pct`, `impressions_last_30d`, `clicks_last_30d`, `sessions_last_30d`, `impressions_prev_30d`, `clicks_prev_30d`, `sessions_prev_30d`, and the tier columns.
@@ -39,8 +39,9 @@ A score from previous-30-day data only: 200+ impressions, CTR under 0.5%, stale 
 
 ## 5. Evaluation
 
-- **Split:** 5-fold cross-validation grouped by `client_id`, asserted to have no client in both train and test. Clients differ a lot (share declining from 0.00 to 0.94), so a random split would mostly measure memorisation; with one, the forest's p@50 would be 1.00 instead of 0.60.
+- **Split:** 5-fold cross-validation grouped by `client_id`, asserted to have no client in both train and test. Clients differ a lot (share declining from 0.00 to 0.94), so a random split would mostly measure memorisation; with one, the forest's p@50 would be 0.98 instead of 0.57.
 - **Model vs baseline, same split (p@50 / ROC-AUC):** logistic regression 0.84 / 0.686; rule 0.78 / 0.594; random 0.542 / 0.500. One page moves p@50 by 0.02, so the p@50 gap is three pages in 50; the AUC gain is +0.09 (90% range +0.07 to +0.12) over 200 client resamples, while the p@50 gain ranges +0.00 to +0.34 (ahead in 92% of resamples).
+- **Seed noise:** the random forest and gradient boosting are run with seeds [0, 1, 2] and averaged. Gradient boosting's p@50 averaged 0.82 (single runs 0.78 to 0.88), so it is tied with logistic regression (0.84) at the review capacity; gradient boosting has the slightly higher AUC (0.693 vs 0.686). I use logistic regression for the queue because it is deterministic and readable. The random forest averaged 0.57.
 - **Errors:** in the top 50, 42 pages were declining and 8 were not; 7 of those 8 misses rank on page one. The top 50 spans 7 clients (largest: 32%). AUC by content type: feedly 0.82, keyword 0.67, comparison 0.56 (near chance).
 
 ## 6. Interpretation
@@ -69,7 +70,7 @@ pip install -r requirements.txt nbformat nbclient ipykernel
 python -c "import nbformat; from nbclient import NotebookClient; nb = nbformat.read('work/notebooks/capstone.ipynb', as_version=4); NotebookClient(nb, timeout=1800, kernel_name='python3').execute(); print('capstone executed')"
 ```
 
-- **Seed:** 42 throughout. **Environment:** `requirements.txt` (pandas ≥ 2.2, numpy ≥ 1.26, scikit-learn ≥ 1.4, matplotlib ≥ 3.8); the exact versions of the run that made the receipts are in the `env` block of `work/outputs/capstone_metrics.json`.
+- **Seeds:** 42 for splits and resampling; [0, 1, 2] for the random forest and gradient boosting. **Environment:** `requirements.txt` (pandas ≥ 2.2, numpy ≥ 1.26, scikit-learn ≥ 1.4, matplotlib ≥ 3.8); the run that made the receipts used Python 3.13.18, scikit-learn 1.6.1, pandas 2.2.3 and numpy 2.4.6 (also in the `env` block of `work/outputs/capstone_metrics.json`).
 - **Notebooks:** `work/notebooks/` w01 to w07 and `capstone.ipynb`. **Receipts:** `work/outputs/capstone_metrics.json`, `model_metrics.json`, `w04_baseline_metrics.json`, `playbook_summary.json`.
 - No sealed-holdout claim is made; every result comes from the grouped cross-validation above.
 
