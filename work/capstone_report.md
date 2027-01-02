@@ -23,7 +23,7 @@ An editor can open about 50 pages a week, so which 50 should come first? I used 
 - **Data:** the anonymized starter slice of the FlyRank ML Internship dataset: 30,000 pages, 32 clients, no date column.
 - **Deliberately excluded:** `trend_direction` and `trend_pct` (the label source); all last-30 and previous-30-day columns (they rebuild the label with 1.0000 agreement); the bucketed tier columns (copies of columns already used); `content_id` and `client_id` as features (grouping only).
 - **Leakage risks considered:** a label-derived column sends AUC from 0.686 to 1.000, so the harness detects leakage. Both 30-day windows sit inside the 90-day totals on 100% of rows, so 15 of the kept columns overlap the label window; removing them leaves AUC 0.584. I kept them and disclose it.
-- **Client-identifying information:** no client names, domains, URLs or queries exist in the data or the paper, and pseudonymous IDs are never features or shown in result tables. *(Keep the next sentence only after you have scanned `work/` yourself.)* I checked the notebooks and their saved outputs in `work/` and found no client-identifying details.
+- **Client-identifying information:** no client names, domains, URLs or queries exist in the data or the paper, and pseudonymous IDs are never features or shown in result tables. I checked the notebooks and their saved outputs in `work/` and found no client-identifying details.
 
 ## 3. Baseline
 
