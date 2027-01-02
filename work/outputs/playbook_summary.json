@@ -1,0 +1,61 @@
+{
+  "queue_size": 200,
+  "base_rate": 0.542,
+  "precision_at_50": 0.84,
+  "precision_queue": 0.87,
+  "recall_at_queue": 0.0107,
+  "actions": [
+    {
+      "action": "confirm_before_acting_page_one",
+      "pages": 6,
+      "share_declining": 1.0
+    },
+    {
+      "action": "monitor",
+      "pages": 8,
+      "share_declining": 0.875
+    },
+    {
+      "action": "refresh_content_review",
+      "pages": 116,
+      "share_declining": 0.871
+    },
+    {
+      "action": "review_title_and_snippet",
+      "pages": 70,
+      "share_declining": 0.857
+    }
+  ],
+  "confidence_bands": [
+    {
+      "confidence": "high",
+      "pages": 1443,
+      "share_declining": 0.796
+    },
+    {
+      "confidence": "medium",
+      "pages": 7530,
+      "share_declining": 0.696
+    },
+    {
+      "confidence": "low",
+      "pages": 21027,
+      "share_declining": 0.469
+    }
+  ],
+  "reference": {
+    "base_rate_declining": 0.542,
+    "median_impressions_90d": 731.0,
+    "share_position_missing": 0.04,
+    "queue_precision_at_50": 0.84
+  },
+  "alarms": {
+    "base_rate_outside": [
+      0.442,
+      0.642
+    ],
+    "precision_at_50_below": 0.7,
+    "median_impressions_90d_change_over": 0.5,
+    "share_position_missing_over": 0.08
+  }
+}

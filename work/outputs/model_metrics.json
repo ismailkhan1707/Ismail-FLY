@@ -1,0 +1,86 @@
+{
+  "seed": 42,
+  "split": "GroupKFold(5) on client_id",
+  "base_rate": 0.5421,
+  "n_features": 25,
+  "excluded": [
+    "content_id",
+    "client_id",
+    "trend_direction",
+    "trend_pct",
+    "impressions_last_30d",
+    "clicks_last_30d",
+    "sessions_last_30d",
+    "impressions_prev_30d",
+    "clicks_prev_30d",
+    "sessions_prev_30d"
+  ],
+  "results": [
+    {
+      "system": "Week-4 rule baseline",
+      "p@10": 0.8,
+      "p@20": 0.7,
+      "p@50": 0.78,
+      "p@100": 0.77,
+      "p@200": 0.705,
+      "ROC-AUC": 0.594,
+      "fold mean p@50": 0.696,
+      "worst fold p@50": 0.48
+    },
+    {
+      "system": "Logistic regression",
+      "p@10": 0.8,
+      "p@20": 0.8,
+      "p@50": 0.84,
+      "p@100": 0.89,
+      "p@200": 0.87,
+      "ROC-AUC": 0.686,
+      "fold mean p@50": 0.804,
+      "worst fold p@50": 0.62
+    },
+    {
+      "system": "Decision tree (depth 3)",
+      "p@10": 0.5,
+      "p@20": 0.6,
+      "p@50": 0.6,
+      "p@100": 0.57,
+      "p@200": 0.6,
+      "ROC-AUC": 0.649,
+      "fold mean p@50": 0.62,
+      "worst fold p@50": 0.5
+    },
+    {
+      "system": "Random forest",
+      "p@10": 0.3,
+      "p@20": 0.4,
+      "p@50": 0.6,
+      "p@100": 0.65,
+      "p@200": 0.7,
+      "ROC-AUC": 0.685,
+      "fold mean p@50": 0.764,
+      "worst fold p@50": 0.58
+    },
+    {
+      "system": "Gradient boosting",
+      "p@10": 0.7,
+      "p@20": 0.8,
+      "p@50": 0.86,
+      "p@100": 0.81,
+      "p@200": 0.815,
+      "ROC-AUC": 0.695,
+      "fold mean p@50": 0.788,
+      "worst fold p@50": 0.7
+    },
+    {
+      "system": "Random picking (base rate 0.542)",
+      "p@10": 0.542,
+      "p@20": 0.542,
+      "p@50": 0.542,
+      "p@100": 0.542,
+      "p@200": 0.542,
+      "ROC-AUC": 0.5,
+      "fold mean p@50": 0.542,
+      "worst fold p@50": NaN
+    }
+  ]
+}
