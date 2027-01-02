@@ -117,7 +117,10 @@
       "p@200": 0.705,
       "auc": 0.594,
       "fold_mean_p50": 0.696,
-      "fold_worst_p50": 0.48
+      "fold_worst_p50": 0.48,
+      "p50_min": 0.78,
+      "p50_max": 0.78,
+      "n_seeds": 1
     },
     {
       "system": "Logistic regression",
@@ -128,7 +131,10 @@
       "p@200": 0.87,
       "auc": 0.686,
       "fold_mean_p50": 0.804,
-      "fold_worst_p50": 0.62
+      "fold_worst_p50": 0.62,
+      "p50_min": 0.84,
+      "p50_max": 0.84,
+      "n_seeds": 1
     },
     {
       "system": "Decision tree (depth 3)",
@@ -139,29 +145,38 @@
       "p@200": 0.6,
       "auc": 0.649,
       "fold_mean_p50": 0.62,
-      "fold_worst_p50": 0.5
+      "fold_worst_p50": 0.5,
+      "p50_min": 0.6,
+      "p50_max": 0.6,
+      "n_seeds": 1
     },
     {
       "system": "Random forest",
       "p@10": 0.3,
-      "p@20": 0.4,
-      "p@50": 0.6,
-      "p@100": 0.65,
-      "p@200": 0.7,
-      "auc": 0.685,
-      "fold_mean_p50": 0.764,
-      "fold_worst_p50": 0.58
+      "p@20": 0.467,
+      "p@50": 0.573,
+      "p@100": 0.643,
+      "p@200": 0.692,
+      "auc": 0.684,
+      "fold_mean_p50": 0.76,
+      "fold_worst_p50": 0.58,
+      "p50_min": 0.56,
+      "p50_max": 0.58,
+      "n_seeds": 3
     },
     {
       "system": "Gradient boosting",
-      "p@10": 0.7,
-      "p@20": 0.8,
-      "p@50": 0.86,
-      "p@100": 0.81,
-      "p@200": 0.815,
-      "auc": 0.695,
-      "fold_mean_p50": 0.788,
-      "fold_worst_p50": 0.7
+      "p@10": 0.867,
+      "p@20": 0.85,
+      "p@50": 0.82,
+      "p@100": 0.827,
+      "p@200": 0.828,
+      "auc": 0.693,
+      "fold_mean_p50": 0.807,
+      "fold_worst_p50": 0.707,
+      "p50_min": 0.78,
+      "p50_max": 0.88,
+      "n_seeds": 3
     },
     {
       "system": "Random picking",
@@ -172,8 +187,16 @@
       "p@200": 0.542,
       "auc": 0.5,
       "fold_mean_p50": 0.542,
-      "fold_worst_p50": null
+      "fold_worst_p50": null,
+      "p50_min": null,
+      "p50_max": null,
+      "n_seeds": 0
     }
+  ],
+  "seeds": [
+    0,
+    1,
+    2
   ],
   "curve": {
     "k": [
@@ -216,6 +239,7 @@
   "split_gap": [
     {
       "model": "Logistic regression",
+      "n_seeds": 1,
       "auc_random": 0.725,
       "auc_grouped": 0.686,
       "p50_random": 0.94,
@@ -223,17 +247,19 @@
     },
     {
       "model": "Random forest",
+      "n_seeds": 3,
       "auc_random": 0.772,
-      "auc_grouped": 0.685,
-      "p50_random": 1.0,
-      "p50_grouped": 0.6
+      "auc_grouped": 0.684,
+      "p50_random": 0.98,
+      "p50_grouped": 0.573
     },
     {
       "model": "Gradient boosting",
-      "auc_random": 0.782,
-      "auc_grouped": 0.695,
-      "p50_random": 0.96,
-      "p50_grouped": 0.86
+      "n_seeds": 3,
+      "auc_random": 0.781,
+      "auc_grouped": 0.693,
+      "p50_random": 0.98,
+      "p50_grouped": 0.82
     }
   ],
   "bootstrap": {
